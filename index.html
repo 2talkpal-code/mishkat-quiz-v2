@@ -1,223 +1,498 @@
+
 <!DOCTYPE html>
 <html lang="bn" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f5132" />
+  <meta name="theme-color" content="#0d6b47" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="মিশকাত কুইজ" />
-  <title>মিশকাতুল মাসাবীহ (২য় খণ্ড) — সম্পূর্ণ কুইজ অ্যাপ</title>
+  <title>মিশকাতুল মাসাবীহ (২য় খণ্ড) — ইন্টার‍্যাক্টিভ কুইজ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --emerald: #0f5132;
-      --emerald-dark: #093621;
-      --gold: #c99a2e;
-      --bg: #f6f7f4;
+      --green-dark: #0a583a;
+      --green: #0f764e;
+      --green-soft: #e6f4ed;
+      --cream-bg: #f4f5f0;
+      --cream-badge: #fbf5de;
+      --cream-border: #eadca6;
+      --gold-text: #8a6414;
       --card: #ffffff;
-      --text: #1c2420;
-      --muted: #5a6660;
-      --ok: #198754;
-      --err: #dc3545;
-      --border: #dfe6e1;
+      --text: #1b2420;
+      --muted: #5e6b64;
+      --border: #dfe6e2;
+      --ok: #0f764e;
+      --ok-bg: #e7f6ee;
+      --err: #c62828;
+      --err-bg: #fdecec;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Noto Sans Bengali", sans-serif;
-      background: var(--bg);
+      font-family: "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+      background: var(--cream-bg);
       color: var(--text);
       padding-bottom: 92px;
     }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
-      color: #fff;
-      padding: 14px 16px;
-      border-bottom: 3px solid var(--gold);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 14px 24px;
     }
-    header h1 { margin: 0; font-size: 16px; }
-    header small { display: block; opacity: 0.88; font-size: 12px; }
-    .pill {
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.3);
+    .hero {
+      background: linear-gradient(155deg, var(--green) 0%, var(--green-dark) 100%);
       color: #fff;
-      padding: 6px 10px;
+      border-radius: 22px;
+      padding: 20px 18px 22px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(10, 88, 58, 0.16);
+      margin-bottom: 14px;
+    }
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 999px;
+      padding: 6px 14px;
       font-size: 12px;
-      white-space: nowrap;
       font-weight: 600;
+      margin-bottom: 10px;
     }
-    main { max-width: 720px; margin: 16px auto; padding: 0 14px; }
-    .top-actions {
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 13.5px;
+      opacity: 0.94;
+      line-height: 1.5;
+    }
+    .tabs {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
+      overflow-x: auto;
+      padding: 2px 2px 10px;
+      scrollbar-width: none;
     }
-    .mini-btn {
-      padding: 8px 12px;
-      border-radius: 9px;
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
       border: 1px solid var(--border);
       background: #fff;
-      color: var(--text);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 8px 14px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
+      white-space: nowrap;
       cursor: pointer;
+      transition: 0.15s ease;
     }
-    .mini-btn.gold {
-      border-color: var(--gold);
-      color: var(--emerald-dark);
-      background: #fff9ea;
+    .tab.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 118, 78, 0.2);
     }
-    .card {
+    .stats-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
     }
-    .q-meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
-    .q-title { font-size: 17px; font-weight: 700; margin: 0 0 14px; line-height: 1.55; }
-    .opts { display: grid; gap: 10px; }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .stat-chip {
+      background: #f5f7f6;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .stat-chip.gold {
+      background: var(--cream-badge);
+      border-color: var(--cream-border);
+      color: var(--gold-text);
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #e6ece8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .quiz-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .badge-green {
+      background: var(--green);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .badge-gold {
+      background: var(--cream-badge);
+      border: 1px solid var(--cream-border);
+      color: var(--gold-text);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .badge-status {
+      background: #f1f4f2;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .badge-status.done {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+    .q-box {
+      background: #fcfdfb;
+      border: 1px solid #e6ece8;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .q-arabic {
+      font-family: "Amiri", serif;
+      font-size: 24px;
+      line-height: 1.85;
+      color: #14221b;
+      text-align: right;
+      direction: rtl;
+      margin-bottom: 10px;
+    }
+    .q-text {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .opts {
+      display: grid;
+      gap: 10px;
+    }
     .opt {
-      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
+      text-align: left;
+      background: #fff;
       border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .opt:hover {
+      border-color: var(--green);
+      background: #f9fcfa;
+    }
+    .opt-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f2f5f3;
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .opt.ok {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+    .opt.ok .opt-letter {
+      background: var(--ok);
+      color: #fff;
+    }
+    .opt.err {
+      border-color: var(--err);
+      background: var(--err-bg);
+      color: var(--err);
+    }
+    .opt.err .opt-letter {
+      background: var(--err);
+      color: #fff;
+    }
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .ghost-btn {
+      border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      font-size: 15px;
-      line-height: 1.45;
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .opt:hover { border-color: var(--emerald); }
-    .opt.ok { border-color: var(--ok); background: #eaf7f0; color: #0f5132; font-weight: 600; }
-    .opt.err { border-color: var(--err); background: #fdf0f1; color: #842029; }
+    .ghost-btn.gold {
+      background: var(--cream-badge);
+      border-color: var(--cream-border);
+      color: var(--gold-text);
+    }
     .feedback {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 10px;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
       font-size: 14px;
-      line-height: 1.55;
+      line-height: 1.6;
       display: none;
     }
     .feedback.show { display: block; }
-    .feedback.hint { background: #fff8e6; border: 1px solid #f0c44d; color: #664d03; }
-    .feedback.ok { background: #eaf7f0; border: 1px solid #8fd1b0; color: #0f5132; }
-    .summary {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 12px;
-      background: #f3f7f5;
-      border: 1px solid var(--border);
-      font-size: 14px;
-      line-height: 1.6;
+    .feedback.hint {
+      background: var(--cream-badge);
+      border: 1px solid var(--cream-border);
+      color: var(--gold-text);
+    }
+    .feedback.ok {
+      background: var(--ok-bg);
+      border: 1px solid #9bd4b8;
+      color: var(--ok);
     }
     .nav-bar {
       position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: #fff;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
       padding: 10px 14px;
+    }
+    .nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
       display: flex;
       gap: 10px;
-      justify-content: space-between;
     }
-    button.btn {
+    .nav-btn {
       flex: 1;
-      padding: 12px;
-      border-radius: 10px;
       border: none;
+      border-radius: 12px;
+      padding: 12px;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
-    .btn-primary { background: var(--emerald); color: #fff; }
-    .btn-secondary { background: #eef2ef; color: var(--text); }
+    .nav-btn.prev {
+      background: #eef2f0;
+      color: var(--text);
+    }
+    .nav-btn.next {
+      background: var(--green);
+      color: #fff;
+    }
+    .nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-pill">তানযীমুল মাদারিসিদ দ্বীনিয়া বাংলাদেশ • ১৪৪৭ হিজরি / ২০২৬</div>
       <h1>মিশকাতুল মাসাবীহ (২য় খণ্ড)</h1>
-      <small>তানযীমুল মাদারিসিদ দ্বীনিয়া • ১৪৪৭ হিজরি</small>
-    </div>
-    <span class="pill" id="scorePill">স্কোর: ০/০</span>
-  </header>
+      <p>সম্পূর্ণ প্রশ্নপত্র (সকল জুয — ইন্টার‍্যাক্টিভ কুইজ)</p>
+    </header>
 
-  <main>
-    <div class="top-actions">
-      <button class="mini-btn gold" id="hintBtn" type="button">হিন্ট দেখুন</button>
-      <button class="mini-btn" id="resetBtn" type="button">রিসেট করুন</button>
-    </div>
-    <div class="card" id="quizCard"></div>
-  </main>
+    <div class="tabs" id="topicTabs"></div>
+
+    <section class="stats-card">
+      <div class="stats-row">
+        <span class="stat-chip" id="posChip">প্রশ্ন ১ / ৬</span>
+        <span class="stat-chip" id="doneChip">সম্পন্ন: ০ / ৬</span>
+        <span class="stat-chip gold" id="firstTryChip">প্রথম চেষ্টায় সঠিক: ০</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+        <span class="stat-chip" id="scoreChip">স্কোর: ০/৬</span>
+      </div>
+    </section>
+
+    <main class="quiz-card" id="quizCard"></main>
+  </div>
 
   <div class="nav-bar">
-    <button class="btn btn-secondary" id="prevBtn" type="button">আগেরটি</button>
-    <button class="btn btn-primary" id="nextBtn" type="button">পরেরটি</button>
+    <div class="nav-inner">
+      <button class="nav-btn prev" id="prevBtn" type="button">আগেরটি</button>
+      <button class="nav-btn next" id="nextBtn" type="button">পরেরটি</button>
+    </div>
   </div>
 
   <script>
     const STORAGE_KEY = "mishkat_quiz_1447_v1";
+    const LETTERS = ["ক", "খ", "গ", "ঘ"];
+
     const questions = [
       {
+        id: 0,
         part: "প্রশ্ন ১ (أ)",
-        q: "বিবাহের হাদিসে সামর্থ্য না থাকলে কী করার নির্দেশ দেওয়া হয়েছে?",
-        options: ["রোজা রাখা (الصوم)", "সফর করা", "দান করা"],
+        topic: "নিকাহ",
+        badge: "ইরাব ও অনুবাদ",
+        arabic: "فمن لم يستطع فعليه بالصوم فإنه له وجاء",
+        q: "বাক্যে «وجاء» শব্দের সঠিক অর্থ ও ভাবার্থ কী?",
+        options: [
+          "নফস ও প্রবৃত্তিকে দমনকারী / ঢালস্বরূপ",
+          "সম্পদ বৃদ্ধির মাধ্যম ও বরকত",
+          "দীর্ঘ সফরের পাথেয় ও সহায়ক"
+        ],
         answer: 0,
-        hint: "হাদিসের 'فمن لم يستطع فعليه بـ...' অংশটি স্মরণ করুন।",
-        explain: "যার সামর্থ্য নেই, তার জন্য রোজা রাখা ঢালস্বরূপ।"
+        hint: "যার সামর্থ্য নেই, তার জন্য রোজা কীভাবে কাজ করে তা ভাবুন।",
+        explain: "«وجاء» অর্থ এমন কিছু যা কামনা-বাসনাকে ভেঙে দেয় বা দমন করে; সামর্থ্যহীনদের জন্য রোজা ঢালস্বরূপ।"
       },
       {
+        id: 1,
         part: "প্রশ্ন ১ (د)",
+        topic: "নিকাহ",
+        badge: "হাদিসের শিক্ষা",
+        arabic: "تنكح المرأة لأربع... فاظفر بذات الدين تربت يداك",
         q: "নারীকে বিবাহ করার ক্ষেত্রে কোন গুণটিকে প্রাধান্য দিতে বলা হয়েছে?",
-        options: ["সম্পদ", "দ্বীনদারিত্ব (ذات الدين)", "বংশমর্যাদা"],
+        options: [
+          "সম্পদ ও প্রাচুর্য",
+          "দ্বীনদারিত্ব (ذات الدين)",
+          "বংশমর্যাদা ও খ্যাতি"
+        ],
         answer: 1,
-        hint: "শেষাংশের 'فاظفر بذات الدين' কথাটি দেখুন।",
-        explain: "দ্বীনদার নারীকে প্রাধান্য দেওয়াই হাদিসের মূল শিক্ষা।"
+        hint: "শেষাংশের «فاظفر بذات الدين» কথাটি দেখুন।",
+        explain: "দ্বীনদার নারীকে প্রাধান্য দেওয়াই হাদিসের মূল শিক্ষা ও বরকতের কারণ।"
       },
       {
+        id: 2,
         part: "প্রশ্ন ২ (ب)",
+        topic: "তালাক",
+        badge: "মাসআলা ও শর্ত",
+        arabic: "مره فليراجعها ثم ليمسكها حتى تطهر",
         q: "সুন্নাহসম্মত তালাক ও ইদ্দত শুরু হওয়ার অন্যতম শর্ত কী?",
-        options: ["ঋতুবতী অবস্থায় তালাক", "পবিত্র অবস্থায় সহবাস ছাড়া তালাক", "ইদ্দত ছাড়াই বিচ্ছেদ"],
+        options: [
+          "ঋতুবতী অবস্থায় তালাক প্রদান",
+          "পবিত্র অবস্থায় সহবাস ছাড়া তালাক",
+          "ইদ্দত ছাড়াই বিচ্ছেদ ঘোষণা"
+        ],
         answer: 1,
-        hint: "ইবনে উমর (রা.)-এর ঘটনায় রাসুল (সা.) কী নির্দেশ দিয়েছিলেন তা ভাবুন।",
+        hint: "ইবনে উমর (রা.)-এর ঘটনায় রাসুল (সা.) কী নির্দেশ দিয়েছিলেন তা স্মরণ করুন।",
         explain: "সহবাসমুক্ত পবিত্র অবস্থায় তালাক দেওয়া সুন্নাহসম্মত পদ্ধতির অংশ।"
       },
       {
+        id: 3,
         part: "প্রশ্ন ৩ (ক)",
+        topic: "মাহর",
+        badge: "শরয়ী বিধান",
+        arabic: "وآتوا النساء صدقاتهن نحلة",
         q: "মাহর (দেনমোহর) আদায়ের ক্ষেত্রে শরীয়তের মূল দৃষ্টিভঙ্গি কী?",
-        options: ["আদায় না করলেও চলে", "স্ত্রী খুশি হয়ে মাফ না করলে পূর্ণ আদায় করা ওয়াজিব", "শুধু বিয়ের মজলিসে উল্লেখ করাই যথেষ্ট"],
+        options: [
+          "আদায় না করলেও চলে",
+          "স্ত্রী খুশি হয়ে মাফ না করলে পূর্ণ আদায় ওয়াজিব",
+          "শুধু বিয়ের মজলিসে উল্লেখ করাই যথেষ্ট"
+        ],
         answer: 1,
         hint: "মাহর স্ত্রীর প্রাপ্য অধিকার।",
-        explain: "মাহর স্ত্রীকে সন্তুষ্টচিত্তে প্রদান করা আবশ্যক।"
+        explain: "মাহর স্ত্রীকে সন্তুষ্টচিত্তে পূর্ণভাবে প্রদান করা আবশ্যক।"
       },
       {
+        id: 4,
         part: "প্রশ্ন ৪ (খ)",
+        topic: "তালাক",
+        badge: "ফিকহী বিশ্লেষণ",
+        arabic: "الخلع تطليقة بائنة",
         q: "খোলা তালাকের ক্ষেত্রে সাধারণত কী বিবেচনা করা হয়?",
-        options: ["স্বামীর প্রদত্ত মাহর ফেরত বা সমঝোতা", "কোনো ইদ্দত নেই", "স্বামীর অনুমতি লাগে না"],
+        options: [
+          "স্বামীর প্রদত্ত মাহর ফেরত বা সমঝোতা",
+          "কোনো ইদ্দত নেই",
+          "স্বামীর অনুমতি লাগে না"
+        ],
         answer: 0,
         hint: "পারস্পরিক সম্মতি ও আর্থিক নিষ্পত্তির কথা মনে করুন।",
-        explain: "খোলা তালাকে পরিস্থিতি অনুযায়ী মাহর বা ক্ষতিপূরণের বিষয়টি আসে।"
+        explain: "খোলা তালাকে পরিস্থিতি অনুযায়ী মাহর বা সমঝোতার বিষয়টি আসে।"
       },
       {
+        id: 5,
         part: "প্রশ্ন ৫ (গ)",
+        topic: "ইদ্দত",
+        badge: "সময়কাল",
+        arabic: "يتربصن بأنفسهن أربعة أشهر وعشرا",
         q: "স্বামী মারা গেলে স্ত্রীর ইদ্দত কতদিন?",
-        options: ["৩ হায়েজ", "৪ মাস ১০ দিন", "৬ মাস"],
+        options: [
+          "৩ হায়েজ",
+          "৪ মাস ১০ দিন",
+          "৬ মাস"
+        ],
         answer: 1,
         hint: "কুরআন ও হাদিসে উল্লিখিত নির্ধারিত সময়কাল স্মরণ করুন।",
         explain: "স্বামীর মৃত্যুর পর স্ত্রীর ইদ্দত ৪ মাস ১০ দিন (গর্ভবতী হলে সন্তান প্রসব পর্যন্ত)।"
       }
     ];
+
+    const topics = ["সব প্রশ্ন", ...new Set(questions.map(q => q.topic))];
 
     let state = loadState();
 
@@ -225,41 +500,74 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
+          const p = JSON.parse(raw);
           return {
-            index: typeof parsed.index === "number" ? parsed.index : 0,
-            answers: parsed.answers || {},
+            topic: p.topic || "সব প্রশ্ন",
+            cursor: typeof p.cursor === "number" ? p.cursor : 0,
+            answers: p.answers || {},
+            firstTry: p.firstTry || {},
             showHint: false
           };
         }
       } catch (e) {}
-      return { index: 0, answers: {}, showHint: false };
+      return { topic: "সব প্রশ্ন", cursor: 0, answers: {}, firstTry: {}, showHint: false };
     }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          index: state.index,
-          answers: state.answers
+          topic: state.topic,
+          cursor: state.cursor,
+          answers: state.answers,
+          firstTry: state.firstTry
         }));
       } catch (e) {}
     }
 
-    function calcScore() {
-      let correct = 0;
-      questions.forEach((item, i) => {
-        if (state.answers[i] === item.answer) correct++;
+    function getFilteredQuestions() {
+      if (state.topic === "সব প্রশ্ন") return questions;
+      return questions.filter(q => q.topic === state.topic);
+    }
+
+    function renderTabs() {
+      const container = document.getElementById("topicTabs");
+      container.innerHTML = topics.map(t => {
+        const count = t === "সব প্রশ্ন"
+          ? questions.length
+          : questions.filter(q => q.topic === t).length;
+        const label = t === "সব প্রশ্ন" ? `সব প্রশ্ন (${count}টি)` : `${t}`;
+        const active = state.topic === t ? "active" : "";
+        return `<button class="tab ${active}" type="button" data-topic="${t}">${label}</button>`;
+      }).join("");
+
+      container.querySelectorAll(".tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.topic = btn.dataset.topic;
+          state.cursor = 0;
+          state.showHint = false;
+          saveState();
+          render();
+        });
       });
-      return correct;
     }
 
     function render() {
-      const q = questions[state.index];
-      const chosen = state.answers[state.index];
-      const score = calcScore();
-      const answeredCount = Object.keys(state.answers).length;
+      renderTabs();
+      const list = getFilteredQuestions();
+      if (state.cursor >= list.length) state.cursor = 0;
+      const q = list[state.cursor];
+      const chosen = state.answers[q.id];
 
-      document.getElementById("scorePill").textContent = `স্কোর: ${score}/${questions.length}`;
+      const answeredCount = Object.keys(state.answers).length;
+      const correctCount = questions.filter(item => state.answers[item.id] === item.answer).length;
+      const firstTryCount = Object.values(state.firstTry).filter(Boolean).length;
+      const pct = Math.round((answeredCount / questions.length) * 100);
+
+      document.getElementById("posChip").textContent = `প্রশ্ন ${state.cursor + 1} / ${list.length}`;
+      document.getElementById("doneChip").textContent = `সম্পন্ন: ${answeredCount} / ${questions.length}`;
+      document.getElementById("firstTryChip").textContent = `প্রথম চেষ্টায় সঠিক: ${firstTryCount}`;
+      document.getElementById("scoreChip").textContent = `স্কোর: ${correctCount}/${questions.length}`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
 
       const optsHtml = q.options.map((opt, idx) => {
         let cls = "opt";
@@ -267,8 +575,16 @@
           if (idx === q.answer) cls += " ok";
           else if (idx === chosen) cls += " err";
         }
-        return `<button class="${cls}" type="button" data-idx="${idx}">${opt}</button>`;
+        return `
+          <button class="${cls}" type="button" data-idx="${idx}">
+            <span class="opt-letter">${LETTERS[idx] || idx + 1}</span>
+            <span>${opt}</span>
+          </button>
+        `;
       }).join("");
+
+      const statusText = chosen === undefined ? "অমীমাংসিত" : (chosen === q.answer ? "সঠিক" : "চেষ্টা করুন");
+      const statusCls = chosen === q.answer ? "badge-status done" : "badge-status";
 
       const hintHtml = state.showHint && chosen === undefined
         ? `<div class="feedback show hint"><strong>হিন্ট:</strong> ${q.hint}</div>`
@@ -278,47 +594,59 @@
         ? `<div class="feedback show ok"><strong>ব্যাখ্যা:</strong> ${q.explain}</div>`
         : "";
 
-      const summaryHtml = answeredCount === questions.length
-        ? `<div class="summary"><strong>কুইজ সম্পন্ন!</strong> আপনার চূড়ান্ত স্কোর <strong>${score}/${questions.length}</strong>। পুনরায় চেষ্টা করতে উপরে <em>রিসেট করুন</em> চাপুন।</div>`
-        : "";
-
       document.getElementById("quizCard").innerHTML = `
-        <div class="q-meta">${q.part} • প্রশ্ন ${state.index + 1} / ${questions.length}</div>
-        <h2 class="q-title">${q.q}</h2>
+        <div class="card-top">
+          <div class="badge-group">
+            <span class="badge-green">${q.part}</span>
+            <span class="badge-gold">${q.badge}</span>
+          </div>
+          <span class="${statusCls}">${statusText}</span>
+        </div>
+        <div class="q-box">
+          <div class="q-arabic">${q.arabic}</div>
+          <p class="q-text">${q.q}</p>
+        </div>
         <div class="opts">${optsHtml}</div>
+        <div class="actions-row">
+          <button class="ghost-btn gold" id="hintBtn" type="button">হিন্ট দেখুন</button>
+          <button class="ghost-btn" id="resetBtn" type="button">সব রিসেট</button>
+        </div>
         ${hintHtml}
         ${explainHtml}
-        ${summaryHtml}
       `;
 
       document.querySelectorAll(".opt").forEach(btn => {
         btn.addEventListener("click", () => {
-          state.answers[state.index] = Number(btn.dataset.idx);
+          const idx = Number(btn.dataset.idx);
+          if (state.answers[q.id] === undefined) {
+            state.firstTry[q.id] = idx === q.answer;
+          }
+          state.answers[q.id] = idx;
           state.showHint = false;
           saveState();
           render();
         });
       });
 
-      document.getElementById("prevBtn").disabled = state.index === 0;
+      document.getElementById("hintBtn").addEventListener("click", () => {
+        state.showHint = true;
+        render();
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        state = { topic: "সব প্রশ্ন", cursor: 0, answers: {}, firstTry: {}, showHint: false };
+        saveState();
+        render();
+      });
+
+      document.getElementById("prevBtn").disabled = state.cursor === 0;
       document.getElementById("nextBtn").textContent =
-        state.index === questions.length - 1 ? "শুরুতে যান" : "পরেরটি";
+        state.cursor === list.length - 1 ? "শুরুতে যান" : "পরেরটি";
     }
 
-    document.getElementById("hintBtn").addEventListener("click", () => {
-      state.showHint = true;
-      render();
-    });
-
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      state = { index: 0, answers: {}, showHint: false };
-      saveState();
-      render();
-    });
-
     document.getElementById("prevBtn").addEventListener("click", () => {
-      if (state.index > 0) {
-        state.index--;
+      if (state.cursor > 0) {
+        state.cursor--;
         state.showHint = false;
         saveState();
         render();
@@ -326,7 +654,8 @@
     });
 
     document.getElementById("nextBtn").addEventListener("click", () => {
-      state.index = state.index < questions.length - 1 ? state.index + 1 : 0;
+      const list = getFilteredQuestions();
+      state.cursor = state.cursor < list.length - 1 ? state.cursor + 1 : 0;
       state.showHint = false;
       saveState();
       render();
